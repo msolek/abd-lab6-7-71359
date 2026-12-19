@@ -16,7 +16,7 @@
         "redhat.vscode-yaml"
       ],
       "settings": {
-        "sqltools.useNodeRuntime": true,
+        "sqltools.useNodeRuntime": false,
         "sqltools.autoOpenSessionFiles": false,
         "sqltools.connections": [
           {
