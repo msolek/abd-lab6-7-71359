@@ -1,0 +1,43 @@
+{
+  "name": "ABD Lab 6-7 (PostgreSQL 16 + SQLTools)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "mtxr.sqltools",
+        "mtxr.sqltools-driver-pg",
+        "github.vscode-github-actions",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "sqltools.useNodeRuntime": true,
+        "sqltools.autoOpenSessionFiles": false,
+        "sqltools.connections": [
+          {
+            "name": "sklep_test",
+            "driver": "PostgreSQL",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "database": "sklep_test",
+            "username": "postgres",
+            "password": "postgres"
+          },
+          {
+            "name": "sklep_prod",
+            "driver": "PostgreSQL",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "database": "sklep_prod",
+            "username": "postgres",
+            "password": "postgres"
+          }
+        ]
+      }
+    }
+  }
+}

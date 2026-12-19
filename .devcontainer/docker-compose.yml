@@ -1,0 +1,20 @@
+# Środowisko Codespaces odpowiadające maszynie Lubuntu z laboratorium:
+# kontener z VS Code oraz PostgreSQL 16 dostępny pod localhost:5432.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/base:ubuntu
+    command: sleep infinity
+    volumes:
+      - ../..:/workspaces:cached
+    # wspólna sieć z bazą - PostgreSQL jest widoczny jako localhost
+    network_mode: service:db
+
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d:ro
